@@ -125,3 +125,30 @@ button.btn{font-family:inherit;cursor:pointer}
 .dica-campo.ok {
   color: #4ade80;
 }
+
+/* S3 - Ajustes de contraste, foco e estados na tela de objetivo (06-objetivo.html) */
+input::placeholder {
+  color: #B8B8B8;
+  opacity: 1;
+}
+
+main:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.estado-objetivo {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+}
+
+.erro-acoes {
+  margin-top: 0.6rem;
+}
