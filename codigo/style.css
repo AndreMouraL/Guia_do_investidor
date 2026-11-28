@@ -152,3 +152,9 @@ main:focus-visible {
 .erro-acoes {
   margin-top: 0.6rem;
 }
+
+/* S3 - Dashboard (08-dashboard.html): ajuda acessível e estados da tela */
+.dica-ajuda{border:0;background:none;padding:0;margin:.8rem 0}
+.dica-ajuda summary{display:inline;border-bottom:1px dotted var(--or2)}
+.dica-ajuda p{margin:.5rem 0 .2rem;color:var(--mut)}
+#estado{margin:.8rem 0}
