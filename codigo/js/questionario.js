@@ -51,16 +51,22 @@
     btnProx.textContent = i === P.length - 1 ? 'Finalizar' : 'Próxima';
   }
 
+  // Leva o foco para a resposta já marcada (ou para a primeira opção, se ainda não houver resposta).
+  function focarOpcao() {
+    var marcada = area.querySelector('input:checked');
+    (marcada || area.querySelector('input')).focus();
+  }
+
   btnAnt.addEventListener('click', function () {
-    if (estado.atual > 0) { estado.atual--; salvar(); desenhar(); area.querySelector('input').focus(); }
+    if (estado.atual > 0) { estado.atual--; salvar(); desenhar(); focarOpcao(); }
   });
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (estado.respostas[estado.atual] === null) { // critério de aceite: não avança sem resposta
-      erro.hidden = false; area.querySelector('input').focus(); return;
+      erro.hidden = false; focarOpcao(); return;
     }
-    if (estado.atual < P.length - 1) { estado.atual++; salvar(); desenhar(); area.querySelector('input').focus(); return; }
+    if (estado.atual < P.length - 1) { estado.atual++; salvar(); desenhar(); focarOpcao(); return; }
 
     // Última pergunta: calcula o perfil (RF03) e guarda no usuário.
     var perfil = Regras.calcularPerfil(estado.respostas);

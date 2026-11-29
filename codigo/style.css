@@ -158,3 +158,9 @@ main:focus-visible {
 .dica-ajuda summary{display:inline;border-bottom:1px dotted var(--or2)}
 .dica-ajuda p{margin:.5rem 0 .2rem;color:var(--mut)}
 #estado{margin:.8rem 0}
+
+/* S3 - Questionário (04-questionario.html): destaque do cartão da opção com foco do teclado */
+.opt:has(input:focus-visible) {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(255, 209, 102, .35);
+}
