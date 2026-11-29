@@ -52,7 +52,7 @@
   var ALOCACAO = {
     Conservador: [60, 25, 5, 5, 5],
     Moderado:    [35, 25, 10, 20, 10],
-    Arrojado:    [15, 15, 15, 35, 20]
+    Arrojado:    [15, 20, 15, 35, 15]
   };
   var ORDEM = ['Conservador', 'Moderado', 'Arrojado'];
 
@@ -90,12 +90,12 @@
 
   /**
    * RF05: perfil usado na carteira, considerando o prazo.
-   * Prazo curto pede mais segurança: até 24 meses usa a carteira Conservadora;
-   * de 25 a 60 meses, no máximo a Moderada; acima de 60 meses, vale o perfil calculado.
+   * Prazo curto pede mais segurança (PRD v2): menos de 24 meses usa a carteira Conservadora;
+   * de 24 a 60 meses (inclusive), no máximo a Moderada; acima de 60 meses, vale o perfil calculado.
    */
   function perfilParaCarteira(classe, prazo) {
     var i = ORDEM.indexOf(classe);
-    if (prazo <= 24) i = 0;
+    if (prazo < 24) i = 0;
     else if (prazo <= 60) i = Math.min(i, 1);
     return ORDEM[i];
   }

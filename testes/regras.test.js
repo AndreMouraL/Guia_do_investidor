@@ -69,10 +69,19 @@ teste('RF05: ajuste de centavos incide na maior classe do perfil Arrojado', () =
   assert.strictEqual(c.itens[0].valor, 15);
   assert.strictEqual(c.itens[3].valor, 35.01);
 });
-teste('RF05: fronteiras exatas de prazo (24, 25, 60, 61 meses)', () => {
-  assert.strictEqual(R.perfilParaCarteira('Arrojado', 24), 'Conservador');
-  assert.strictEqual(R.perfilParaCarteira('Arrojado', 25), 'Moderado');
+teste('RF05: fronteiras exatas de prazo (23, 24, 60, 61 meses)', () => {
+  assert.strictEqual(R.perfilParaCarteira('Arrojado', 23), 'Conservador');
+  assert.strictEqual(R.perfilParaCarteira('Arrojado', 24), 'Moderado');
+  assert.strictEqual(R.perfilParaCarteira('Conservador', 24), 'Conservador');
   assert.strictEqual(R.perfilParaCarteira('Arrojado', 60), 'Moderado');
   assert.strictEqual(R.perfilParaCarteira('Arrojado', 61), 'Arrojado');
+});
+teste('RF05: critério de aceite do PRD v2 (Arrojado 120/48/12, Moderado 60, Arrojado 61)', () => {
+  const pct = (p, prazo) => R.gerarCarteira(p, 1000, prazo).itens.map(i => i.percentual);
+  assert.deepStrictEqual(pct('Arrojado', 120), [15, 20, 15, 35, 15]);
+  assert.deepStrictEqual(pct('Arrojado', 48), [35, 25, 10, 20, 10]);
+  assert.deepStrictEqual(pct('Arrojado', 12), [60, 25, 5, 5, 5]);
+  assert.strictEqual(R.gerarCarteira('Moderado', 1000, 60).perfilUsado, 'Moderado');
+  assert.strictEqual(R.gerarCarteira('Arrojado', 1000, 61).perfilUsado, 'Arrojado');
 });
 console.log(`\n${ok} testes passaram.`);

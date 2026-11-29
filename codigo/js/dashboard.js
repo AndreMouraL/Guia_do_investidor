@@ -82,7 +82,7 @@
     var regra = 'Pontuação ' + u.perfil.pontos + ' (' + u.perfil.classe + ') e prazo de ' + prazoTxt + ': ';
     if (!cart.ajustadoPeloPrazo) regra += 'vale a carteira do perfil calculado.';
     else regra += 'como o prazo é curto, usamos a carteira ' + FEM[cart.perfilUsado] +
-      ' (até 24 meses: Conservadora; de 25 a 60 meses: no máximo Moderada).';
+      ' (menos de 24 meses: Conservadora; de 24 a 60 meses: no máximo Moderada).';
     el('regra').textContent = regra;
 
     // Realce entre tabela e gráfico

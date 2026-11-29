@@ -15,7 +15,7 @@
   var btnTentar = document.getElementById('btn-tentar-novamente');
   var btnGerar = document.getElementById('btn-gerar');
   var dicaPrazo = document.getElementById('dica-prazo');
-  var DICA_PADRAO = 'Dica: prazos até 24 meses usam carteira Conservadora; de 25 a 60 meses, até Moderada; acima de 60 meses, vale o seu perfil.';
+  var DICA_PADRAO = 'Dica: prazos de até 23 meses usam carteira Conservadora; de 24 a 60 meses, até Moderada; acima de 60 meses, vale o seu perfil.';
   var rotuloBotao = u.objetivo ? 'Atualizar carteira' : 'Gerar carteira';
 
   function atualizarEstadoInicial() {
