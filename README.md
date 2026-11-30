@@ -60,4 +60,4 @@ docs/sprint-2.md             relatório da sprint 2
 
 ## Uso de IA
 
-Foi usada a IA Claude (Anthropic) para gerar o protótipo (S1) e o JavaScript da S2 e seus testes. A equipe conferiu as telas no navegador e os critérios de aceite, e todos os integrantes devem saber explicar o código entregue.
+Foi usada a IA Claude e Chat GPT para gerar o protótipo (S1) e o JavaScript da S2 e seus testes. A equipe conferiu as telas no navegador e os critérios de aceite, e todos os integrantes devem saber explicar o código entregue.
