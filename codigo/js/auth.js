@@ -66,10 +66,64 @@
 
   var login = document.getElementById('form-login');
   if (login) {
+    var btnEntrar = document.getElementById('btn-entrar');
+
+    function estadoEntrando(sim) {
+      if (!btnEntrar) return;
+      btnEntrar.disabled = sim;
+      btnEntrar.textContent = sim ? 'Entrando...' : 'Entrar';
+    }
+
+    /* S3: a mensagem de erro de um campo some assim que a pessoa volta a digitar nele */
+    ['email', 'senha'].forEach(function (id) {
+      var campo = document.getElementById(id);
+      if (!campo) return;
+      campo.addEventListener('input', function () {
+        if (!campo.classList.contains('campo-erro')) return;
+        campo.classList.remove('campo-erro');
+        campo.removeAttribute('aria-invalid');
+        campo.removeAttribute('aria-describedby');
+        var msg = document.getElementById(id + '-e');
+        if (msg) msg.remove();
+      });
+    });
+
     login.addEventListener('submit', async function (ev) {
       ev.preventDefault();
-      var r = await Dados.entrar(login.email.value, login.senha.value);
-      if (!r.ok) { UI.mostrarErros(login, { email: ' ', senha: r.erro }, r.erro); return; }
+
+      /* S3: campos vazios recebem mensagem própria, em vez de "E-mail ou senha incorretos." */
+      var erros = {};
+      if (!login.email.value.trim()) erros.email = 'Informe o seu e-mail.';
+      if (!login.senha.value) erros.senha = 'Informe a sua senha.';
+      if (Object.keys(erros).length) {
+        UI.mostrarErros(login, erros, 'Preencha os campos destacados para entrar.');
+        return;
+      }
+
+      /* S3: estado de carregamento enquanto a senha é conferida */
+      estadoEntrando(true);
+      var r;
+      try {
+        r = await Dados.entrar(login.email.value, login.senha.value);
+      } catch (e) {
+        /* S3: estado de erro (ex.: navegador bloqueando o armazenamento local) */
+        estadoEntrando(false);
+        UI.mostrarErros(login, {}, 'Não foi possível entrar agora. Verifique se o navegador permite salvar dados deste site e tente de novo.');
+        return;
+      }
+
+      if (!r.ok) {
+        estadoEntrando(false);
+        /* S3: a mensagem fica em texto e ligada aos dois campos (antes o e-mail
+           era marcado como inválido sem nenhum texto para o leitor de tela) */
+        UI.mostrarErros(login, { senha: r.erro }, 'Não foi possível entrar. Confira o e-mail e a senha.');
+        var email = document.getElementById('email');
+        email.classList.add('campo-erro');
+        email.setAttribute('aria-invalid', 'true');
+        email.setAttribute('aria-describedby', 'senha-e');
+        email.focus();
+        return;
+      }
       location.href = proximaTela(r.usuario);
     });
   }
