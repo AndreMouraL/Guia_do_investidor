@@ -1,20 +1,71 @@
 <!DOCTYPE html>
 <!-- Guia do Investidor — Sprint 2. Tela: Resultado do perfil. RFs atendidos: RF03, RF11. Lógica em JavaScript puro, dados no localStorage. -->
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seu perfil — Guia do Investidor</title><link rel="stylesheet" href="style.css"></head>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Seu perfil — Guia do Investidor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
 <body><a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header><a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span>Guia do <b>Investidor</b></span></a><nav aria-label="Principal"><ul><li><span id="ola" class="ola"></span></li><li><a href="04-questionario.html">Questionário</a></li><li><a href="08-dashboard.html">Minha carteira</a></li><li><a href="10-minhas-carteiras.html">Minhas carteiras</a></li><li><a href="11-minha-conta.html">Minha conta</a></li><li><a href="01-login.html" data-sair>Sair</a></li></ul></nav></header>
-<main id="conteudo" tabindex="-1"><ol class="steps" aria-label="Etapas"><li class="on" aria-current="step">1. Perfil</li><li>2. Objetivo</li><li>3. Carteira</li></ol>
-<section class="card" aria-labelledby="titulo"><h1 id="titulo" tabindex="-1">Seu perfil de investidor</h1>
-<p id="estado" class="info" role="status">Carregando seu perfil...</p>
-<div id="estado-acoes" class="erro-acoes" hidden></div>
-<div id="corpo" hidden>
-<p><span class="sr">Seu perfil é </span><span class="badge" id="classe">…</span></p><p id="pontos"></p>
-<p id="frase"></p>
-<h2 class="sub" id="faixas-titulo">Faixas de pontuação</h2>
-<ul class="faixas" id="faixas" aria-labelledby="faixas-titulo"><li data-classe="Conservador">Conservador: 8 a 16 pontos</li><li data-classe="Moderado">Moderado: 17 a 24 pontos</li><li data-classe="Arrojado">Arrojado: 25 a 32 pontos</li></ul>
-<details class="dica-ajuda"><summary>O que significa cada perfil?</summary><p><strong>Conservador:</strong> prefere segurança; aceita render menos para não ver o dinheiro cair.</p><p><strong>Moderado:</strong> aceita alguma oscilação em troca de mais retorno, mantendo uma base segura.</p><p><strong>Arrojado:</strong> aceita oscilações maiores, pensando em retorno no longo prazo.</p><p>O prazo do seu objetivo também conta: prazos curtos deixam a carteira mais segura, mesmo para quem é arrojado.</p></details>
-<a class="btn" href="06-objetivo.html">Continuar: informar objetivo</a><a class="btn sec" href="04-questionario.html">Refazer questionário</a>
-</div></section><p class="aviso" role="note"><strong>Aviso:</strong> Conteúdo educacional; não é recomendação de investimento.</p></main>
-<footer>Sprint 2 · Equipe GuiaInvest · DSW — UFMA · Os dados ficam guardados só neste navegador (localStorage).</footer>
-<script src="js/regras.js"></script><script src="js/dados.js"></script><script src="app.js"></script><script src="js/resultado.js"></script></body></html>
+    <header><a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span>Guia do
+                <b>Investidor</b></span></a>
+        <nav aria-label="Principal">
+            <ul>
+                <li><span id="ola" class="ola"></span></li>
+                <li><a href="04-questionario.html">Questionário</a></li>
+                <li><a href="08-dashboard.html">Minha carteira</a></li>
+                <li><a href="10-minhas-carteiras.html">Minhas carteiras</a></li>
+                <li><a href="11-minha-conta.html">Minha conta</a></li>
+                <li><a href="01-login.html" data-sair>Sair</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="conteudo" tabindex="-1">
+        <ol class="steps" aria-label="Etapas">
+            <li class="on" aria-current="step">1. Perfil</li>
+            <li>2. Objetivo</li>
+            <li>3. Carteira</li>
+        </ol>
+        <section class="card" aria-labelledby="titulo">
+            <h1 id="titulo" tabindex="-1">Seu perfil de investidor</h1>
+            <p id="estado" class="info" role="status">Carregando seu perfil...</p>
+            <div id="estado-acoes" class="erro-acoes" hidden></div>
+            <div id="corpo" hidden>
+                <p><span class="sr">Seu perfil é </span><span class="badge" id="classe">…</span></p>
+                <p id="pontos"></p>
+                <p id="frase"></p>
+                <h2 class="sub" id="faixas-titulo">Faixas de pontuação</h2>
+                <ul class="faixas" id="faixas" aria-labelledby="faixas-titulo">
+                    <li data-classe="Conservador">Conservador: 8 a 16 pontos</li>
+                    <li data-classe="Moderado">Moderado: 17 a 24 pontos</li>
+                    <li data-classe="Arrojado">Arrojado: 25 a 32 pontos</li>
+                </ul>
+                <details class="dica-ajuda">
+                    <summary>O que significa cada perfil?</summary>
+                    <p><strong>Conservador:</strong> prefere segurança; aceita render menos para não ver o dinheiro
+                        cair.</p>
+                    <p><strong>Moderado:</strong> aceita alguma oscilação em troca de mais retorno, mantendo uma base
+                        segura.</p>
+                    <p><strong>Arrojado:</strong> aceita oscilações maiores, pensando em retorno no longo prazo.</p>
+                    <p>O prazo do seu objetivo também conta: prazos curtos deixam a carteira mais segura, mesmo para
+                        quem é arrojado.</p>
+                </details>
+                <a class="btn" href="06-objetivo.html">Continuar: informar objetivo</a><a class="btn sec"
+                    href="04-questionario.html">Refazer questionário</a>
+            </div>
+        </section>
+        <p class="aviso" role="note"><strong>Aviso:</strong> Conteúdo educacional; não é recomendação de investimento.
+        </p>
+    </main>
+    <footer>Sprint 2 · Equipe GuiaInvest · DSW — UFMA · Os dados ficam guardados só neste navegador (localStorage).
+    </footer>
+    <script src="js/regras.js"></script>
+    <script src="js/dados.js"></script>
+    <script src="app.js"></script>
+    <script src="js/resultado.js"></script>
+</body>
+
+</html>

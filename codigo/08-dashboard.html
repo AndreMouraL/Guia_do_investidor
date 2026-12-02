@@ -1,22 +1,87 @@
 <!DOCTYPE html>
 <!-- Guia do Investidor — Sprint 2. Tela: Dashboard da carteira. RFs atendidos: RF05, RF06, RF13. Lógica em JavaScript puro, dados no localStorage. -->
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sua carteira — Guia do Investidor</title><link rel="stylesheet" href="style.css"></head>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sua carteira — Guia do Investidor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
 <body><a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header><a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span>Guia do <b>Investidor</b></span></a><nav aria-label="Principal"><ul><li><span id="ola" class="ola"></span></li><li><a href="04-questionario.html">Questionário</a></li><li><a href="08-dashboard.html">Minha carteira</a></li><li><a href="10-minhas-carteiras.html">Minhas carteiras</a></li><li><a href="11-minha-conta.html">Minha conta</a></li><li><a href="01-login.html" data-sair>Sair</a></li></ul></nav></header>
-<main id="conteudo" tabindex="-1"><ol class="steps" aria-label="Etapas"><li>1. Perfil</li><li>2. Objetivo</li><li class="on" aria-current="step">3. Carteira</li></ol>
-<section class="card"><h1>Sua carteira sugerida</h1>
-<p id="estado" class="info" role="status">Calculando sua carteira...</p>
-<p id="estado-acoes" hidden></p>
-<div id="corpo" hidden>
-<div class="kpis"><div class="kpi"><small>Perfil</small><strong id="k-perfil"></strong></div><div class="kpi"><small>Objetivo</small><strong id="k-objetivo"></strong></div><div class="kpi"><small>Aporte mensal</small><strong id="k-aporte"></strong></div><div class="kpi"><small>Prazo</small><strong id="k-prazo"></strong></div></div>
-<div class="grid"><div class="donut" id="donut" role="img" aria-label="Gráfico de rosca"><svg viewBox="0 0 42 42" aria-hidden="true" id="d-svg"></svg><b><span>Carteira<strong id="d-centro"></strong></span></b></div><div class="tabela"><table><caption class="sr">Alocação sugerida</caption><thead><tr><th>Classe de ativo</th><th class="n">Percentual</th><th class="n">Valor estimado</th></tr></thead><tbody id="t-corpo"></tbody></table></div></div>
-<details class="dica-ajuda"><summary>O que é renda fixa pós-fixada?</summary><p>Títulos cujo rendimento acompanha a taxa básica de juros (Selic/CDI).</p></details>
-<details open><summary>Como as regras chegaram a esta carteira</summary><p id="regra"></p></details>
-<a class="btn sec" href="06-objetivo.html">Alterar objetivo</a><a class="btn sec" href="04-questionario.html">Refazer questionário</a>
-<p class="info">Em breve: explicação da carteira por IA, salvar e exportar.</p>
-</div></section><p class="aviso" role="note"><strong>Aviso:</strong> Conteúdo educacional; não é recomendação de investimento.</p></main>
-<footer>Sprint 2 · Equipe GuiaInvest · DSW — UFMA · Os dados ficam guardados só neste navegador (localStorage).</footer>
-<script src="js/regras.js"></script><script src="js/dados.js"></script><script src="app.js"></script><script src="js/dashboard.js"></script></body></html>
+    <header><a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span>Guia do
+                <b>Investidor</b></span></a>
+        <nav aria-label="Principal">
+            <ul>
+                <li><span id="ola" class="ola"></span></li>
+                <li><a href="04-questionario.html">Questionário</a></li>
+                <li><a href="08-dashboard.html">Minha carteira</a></li>
+                <li><a href="10-minhas-carteiras.html">Minhas carteiras</a></li>
+                <li><a href="11-minha-conta.html">Minha conta</a></li>
+                <li><a href="01-login.html" data-sair>Sair</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="conteudo" tabindex="-1">
+        <ol class="steps" aria-label="Etapas">
+            <li>1. Perfil</li>
+            <li>2. Objetivo</li>
+            <li class="on" aria-current="step">3. Carteira</li>
+        </ol>
+        <section class="card">
+            <h1>Sua carteira sugerida</h1>
+            <p id="estado" class="info" role="status">Calculando sua carteira...</p>
+            <p id="estado-acoes" hidden></p>
+            <div id="corpo" hidden>
+                <div class="kpis">
+                    <div class="kpi"><small>Perfil</small><strong id="k-perfil"></strong></div>
+                    <div class="kpi"><small>Objetivo</small><strong id="k-objetivo"></strong></div>
+                    <div class="kpi"><small>Aporte mensal</small><strong id="k-aporte"></strong></div>
+                    <div class="kpi"><small>Prazo</small><strong id="k-prazo"></strong></div>
+                </div>
+                <div class="grid">
+                    <div class="donut" id="donut" role="img" aria-label="Gráfico de rosca"><svg viewBox="0 0 42 42"
+                            aria-hidden="true" id="d-svg"></svg><b><span>Carteira<strong
+                                    id="d-centro"></strong></span></b></div>
+                    <div class="tabela">
+                        <table>
+                            <caption class="sr">Alocação sugerida</caption>
+                            <thead>
+                                <tr>
+                                    <th>Classe de ativo</th>
+                                    <th class="n">Percentual</th>
+                                    <th class="n">Valor estimado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="t-corpo"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <details class="dica-ajuda">
+                    <summary>O que é renda fixa pós-fixada?</summary>
+                    <p>Títulos cujo rendimento acompanha a taxa básica de juros (Selic/CDI).</p>
+                </details>
+                <details open>
+                    <summary>Como as regras chegaram a esta carteira</summary>
+                    <p id="regra"></p>
+                </details>
+                <a class="btn sec" href="06-objetivo.html">Alterar objetivo</a><a class="btn sec"
+                    href="04-questionario.html">Refazer questionário</a>
+                <p class="info">Em breve: explicação da carteira por IA, salvar e exportar.</p>
+            </div>
+        </section>
+        <p class="aviso" role="note"><strong>Aviso:</strong> Conteúdo educacional; não é recomendação de investimento.
+        </p>
+    </main>
+    <footer>Sprint 2 · Equipe GuiaInvest · DSW — UFMA · Os dados ficam guardados só neste navegador (localStorage).
+    </footer>
+    <script src="js/regras.js"></script>
+    <script src="js/dados.js"></script>
+    <script src="app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
 
 <!--Arquivo: 08-dashboard.html, nas partes da etiqueta .rf e do aviso "Em breve".-->
