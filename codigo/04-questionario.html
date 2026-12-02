@@ -1,17 +1,81 @@
 <!DOCTYPE html>
 <!-- Guia do Investidor — Sprint 2. Tela: Questionário de perfil. RFs atendidos: RF02, RF03. Lógica em JavaScript puro, dados no localStorage. -->
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Questionário de perfil — Guia do Investidor</title><link rel="stylesheet" href="style.css"></head>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Questionário de perfil — Guia do Investidor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
 <body><a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header><a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span>Guia do <b>Investidor</b></span></a><nav aria-label="Principal"><ul><li><span id="ola" class="ola"></span></li><li><a href="04-questionario.html">Questionário</a></li><li><a href="08-dashboard.html">Minha carteira</a></li><li><a href="10-minhas-carteiras.html">Minhas carteiras</a></li><li><a href="11-minha-conta.html">Minha conta</a></li><li><a href="01-login.html" data-sair>Sair</a></li></ul></nav></header>
-<main id="conteudo" tabindex="-1"><ol class="steps" aria-label="Etapas"><li class="on" aria-current="step">1. Perfil</li><li>2. Objetivo</li><li>3. Carteira</li></ol>
-<form class="card" id="form-quest" novalidate><h1>Questionário de perfil</h1>
-<p id="prog" aria-live="polite">Pergunta 1 de 8</p><div class="prog" id="barra" role="progressbar" aria-valuenow="1" aria-valuemin="0" aria-valuemax="8" aria-labelledby="prog"><span style="width:0"></span></div>
-<fieldset id="pergunta"><p class="info" role="status">Carregando as perguntas...</p></fieldset>
-<details class="dica-ajuda"><summary>O que significam esses termos?</summary><p><strong>Renda fixa:</strong> investimento com regra de rendimento definida na hora de aplicar, como CDB e Tesouro Direto.</p><p><strong>Fundo de investimento:</strong> o dinheiro de vários investidores aplicado em conjunto por um gestor profissional.</p><p><strong>Fundo imobiliário:</strong> fundo que investe em imóveis (ou em títulos ligados a eles) e divide os aluguéis entre os cotistas.</p><p><strong>Ações:</strong> pequenas partes de uma empresa negociadas na bolsa; o preço sobe e desce todos os dias.</p><p><strong>Ativos que oscilam:</strong> investimentos cujo valor varia no dia a dia, como ações e fundos imobiliários. Podem render mais, mas também podem cair.</p><p><strong>Reserva de emergência:</strong> dinheiro guardado em aplicação segura e de resgate rápido para imprevistos, como perder o emprego.</p></details>
-<p class="erro" id="quest-erro" role="alert" hidden>Escolha uma opção para continuar. Todas as perguntas devem ser respondidas.</p>
-<div id="quest-vazio" class="alerta" role="alert" hidden><p>Não encontramos as perguntas do questionário. Recarregue a página para tentar de novo.</p><div class="erro-acoes"><button class="btn sec" type="button" id="btn-recarregar">Recarregar a página</button></div></div>
-<div id="quest-falha" class="alerta" role="alert" hidden><p>Não foi possível salvar suas respostas neste navegador. Verifique se o armazenamento do site está liberado e tente de novo.</p><div class="erro-acoes"><button class="btn sec" type="button" id="btn-tentar-novamente">Tentar de novo</button></div></div>
-<button class="btn sec" type="button" id="anterior" hidden>Anterior</button><button class="btn" type="submit" id="proxima" disabled>Próxima</button></form><p class="aviso" role="note"><strong>Aviso:</strong> Conteúdo educacional; não é recomendação de investimento.</p></main>
-<footer>Sprint 2 · Equipe GuiaInvest · DSW — UFMA · Suas respostas ficam salvas só neste navegador.</footer>
-<script src="js/regras.js"></script><script src="js/dados.js"></script><script src="app.js"></script><script src="js/questionario.js"></script></body></html>
+    <header><a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"><span>Guia do
+                <b>Investidor</b></span></a>
+        <nav aria-label="Principal">
+            <ul>
+                <li><span id="ola" class="ola"></span></li>
+                <li><a href="04-questionario.html">Questionário</a></li>
+                <li><a href="08-dashboard.html">Minha carteira</a></li>
+                <li><a href="10-minhas-carteiras.html">Minhas carteiras</a></li>
+                <li><a href="11-minha-conta.html">Minha conta</a></li>
+                <li><a href="01-login.html" data-sair>Sair</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="conteudo" tabindex="-1">
+        <ol class="steps" aria-label="Etapas">
+            <li class="on" aria-current="step">1. Perfil</li>
+            <li>2. Objetivo</li>
+            <li>3. Carteira</li>
+        </ol>
+        <form class="card" id="form-quest" novalidate>
+            <h1>Questionário de perfil</h1>
+            <p id="prog" aria-live="polite">Pergunta 1 de 8</p>
+            <div class="prog" id="barra" role="progressbar" aria-valuenow="1" aria-valuemin="0" aria-valuemax="8"
+                aria-labelledby="prog"><span style="width:0"></span></div>
+            <fieldset id="pergunta">
+                <p class="info" role="status">Carregando as perguntas...</p>
+            </fieldset>
+            <details class="dica-ajuda">
+                <summary>O que significam esses termos?</summary>
+                <p><strong>Renda fixa:</strong> investimento com regra de rendimento definida na hora de aplicar, como
+                    CDB e Tesouro Direto.</p>
+                <p><strong>Fundo de investimento:</strong> o dinheiro de vários investidores aplicado em conjunto por um
+                    gestor profissional.</p>
+                <p><strong>Fundo imobiliário:</strong> fundo que investe em imóveis (ou em títulos ligados a eles) e
+                    divide os aluguéis entre os cotistas.</p>
+                <p><strong>Ações:</strong> pequenas partes de uma empresa negociadas na bolsa; o preço sobe e desce
+                    todos os dias.</p>
+                <p><strong>Ativos que oscilam:</strong> investimentos cujo valor varia no dia a dia, como ações e fundos
+                    imobiliários. Podem render mais, mas também podem cair.</p>
+                <p><strong>Reserva de emergência:</strong> dinheiro guardado em aplicação segura e de resgate rápido
+                    para imprevistos, como perder o emprego.</p>
+            </details>
+            <p class="erro" id="quest-erro" role="alert" hidden>Escolha uma opção para continuar. Todas as perguntas
+                devem ser respondidas.</p>
+            <div id="quest-vazio" class="alerta" role="alert" hidden>
+                <p>Não encontramos as perguntas do questionário. Recarregue a página para tentar de novo.</p>
+                <div class="erro-acoes"><button class="btn sec" type="button" id="btn-recarregar">Recarregar a
+                        página</button></div>
+            </div>
+            <div id="quest-falha" class="alerta" role="alert" hidden>
+                <p>Não foi possível salvar suas respostas neste navegador. Verifique se o armazenamento do site está
+                    liberado e tente de novo.</p>
+                <div class="erro-acoes"><button class="btn sec" type="button" id="btn-tentar-novamente">Tentar de
+                        novo</button></div>
+            </div>
+            <button class="btn sec" type="button" id="anterior" hidden>Anterior</button><button class="btn"
+                type="submit" id="proxima" disabled>Próxima</button>
+        </form>
+        <p class="aviso" role="note"><strong>Aviso:</strong> Conteúdo educacional; não é recomendação de investimento.
+        </p>
+    </main>
+    <footer>Sprint 2 · Equipe GuiaInvest · DSW — UFMA · Suas respostas ficam salvas só neste navegador.</footer>
+    <script src="js/regras.js"></script>
+    <script src="js/dados.js"></script>
+    <script src="app.js"></script>
+    <script src="js/questionario.js"></script>
+</body>
+
+</html>
