@@ -84,4 +84,18 @@ teste('RF05: critério de aceite do PRD v2 (Arrojado 120/48/12, Moderado 60, Arr
   assert.strictEqual(R.gerarCarteira('Moderado', 1000, 60).perfilUsado, 'Moderado');
   assert.strictEqual(R.gerarCarteira('Arrojado', 1000, 61).perfilUsado, 'Arrojado');
 });
+teste('RF09: exportação CSV contém cabeçalho, classes, total 100% e aviso educacional', () => {
+  const c = R.gerarCarteira('Moderado', 1500, 120);
+  const csv = R.carteiraParaCSV({
+    objetivo: 'Aposentadoria',
+    perfilCalculado: 'Moderado',
+    perfilUsado: c.perfilUsado,
+    aporte: 1500,
+    prazo: 120,
+    itens: c.itens
+  });
+  assert.ok(csv.includes('"Objetivo";"Aposentadoria"'));
+  assert.ok(csv.includes('"Total";"100%";"R$ 1.500,00"'));
+  assert.ok(csv.includes('não é recomendação de investimento'));
+});
 console.log(`\n${ok} testes passaram.`);
