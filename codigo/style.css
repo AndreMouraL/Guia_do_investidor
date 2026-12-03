@@ -897,3 +897,56 @@ h1[tabindex]:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px
 }
+
+/* v1.0: barra de ações, botão inline de tabela, listas e impressão (PDF) */
+.acoes-dashboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1rem
+}
+
+.acoes-dashboard .btn {
+  margin-top: 0;
+  margin-right: 0
+}
+
+.link-acao {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--or-hi);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline
+}
+
+.link-acao:hover {
+  color: var(--tx)
+}
+
+.lista-simples {
+  margin: .6rem 0 1rem;
+  padding-left: 1.2rem;
+  color: var(--tx)
+}
+
+.lista-simples li {
+  margin: .3rem 0
+}
+
+input[readonly] {
+  opacity: .75;
+  cursor: not-allowed
+}
+
+@media print {
+  header, footer, .skip, .steps, .acoes-dashboard, .dica-ajuda, #aviso-acao {
+    display: none !important
+  }
+  body, .card {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #ccc !important
+  }
+}

@@ -126,10 +126,38 @@
     return 'R$ ' + Number(v).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
 
+  /** RF09: gera texto CSV (ponto e vírgula, padrão pt-BR) da carteira para exportação. */
+  function carteiraParaCSV(dados) {
+    function cel(v) {
+      var s = String(v == null ? '' : v).replace(/"/g, '""');
+      return '"' + s + '"';
+    }
+    var linhas = [
+      ['Campo', 'Valor'].map(cel).join(';'),
+      ['Objetivo', dados.objetivo].map(cel).join(';'),
+      ['Perfil calculado', dados.perfilCalculado].map(cel).join(';'),
+      ['Carteira aplicada', dados.perfilUsado].map(cel).join(';'),
+      ['Aporte mensal', moeda(dados.aporte)].map(cel).join(';'),
+      ['Prazo (meses)', dados.prazo].map(cel).join(';'),
+      '',
+      ['Classe de ativo', 'Percentual (%)', 'Valor estimado'].map(cel).join(';')
+    ];
+    dados.itens.forEach(function (it) {
+      linhas.push([it.classe, it.percentual + '%', moeda(it.valor)].map(cel).join(';'));
+    });
+    var totalPct = dados.itens.reduce(function (s, it) { return s + it.percentual; }, 0);
+    var totalVal = dados.itens.reduce(function (s, it) { return s + Math.round(it.valor * 100); }, 0) / 100;
+    linhas.push(['Total', totalPct + '%', moeda(totalVal)].map(cel).join(';'));
+    linhas.push('');
+    linhas.push([cel('Aviso: Conteúdo educacional; não é recomendação de investimento.')]);
+    return linhas.join('\r\n');
+  }
+
   var Regras = {
     PERGUNTAS: PERGUNTAS, FAIXAS: FAIXAS, CLASSES: CLASSES, ALOCACAO: ALOCACAO,
     calcularPerfil: calcularPerfil, validarObjetivo: validarObjetivo,
-    perfilParaCarteira: perfilParaCarteira, gerarCarteira: gerarCarteira, moeda: moeda
+    perfilParaCarteira: perfilParaCarteira, gerarCarteira: gerarCarteira, moeda: moeda,
+    carteiraParaCSV: carteiraParaCSV
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = Regras; // Node (testes)
   else raiz.Regras = Regras;                                                     // navegador

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Guia do Investidor — Sprint 2 (tela ainda do protótipo S1; lógica prevista para a S3). Tela: Explicação por IA. RFs atendidos: RF07, RF13. Dados de exemplo fixos. -->
+<!-- Guia do Investidor — v1.0. Tela: Explicação da carteira. RFs atendidos: RF07, RF13. -->
 <html lang="pt-BR">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Explicação por IA — Guia do Investidor</title>
+    <title>Explicação da carteira — Guia do Investidor</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -23,31 +23,39 @@
             </ul>
         </nav>
     </header>
-    <main id="conteudo">
+    <main id="conteudo" tabindex="-1">
         <ol class="steps" aria-label="Etapas">
-            <li class="">1. Perfil</li>
-            <li class="">2. Objetivo</li>
+            <li>1. Perfil</li>
+            <li>2. Objetivo</li>
             <li class="on" aria-current="step">3. Carteira</li>
         </ol>
-        <p class="rf">RFs desta tela: RF07, RF13</p>
-        <p class="info prev">Prévia do protótipo (S1), com dados de exemplo. Esta função será implementada na Sprint 3.
-        </p>
         <section class="card">
             <h1>Explicação da sua carteira</h1>
-            <p>Perfil: <strong>Moderado</strong>. Os percentuais abaixo não mudam com a explicação.</p>
-            <p>Seu perfil mostra que você aceita oscilações moderadas. Por isso a maior parte fica em renda fixa, que é
-                mais estável, e uma parcela menor vai para ações e exterior, que podem render mais, mas variam mais.</p>
-            <p class="info">Se a IA demorar mais de 15 segundos ou falhar, mostramos um texto-padrão do perfil.</p>
-            <a class="btn" href="08-dashboard.html">Voltar ao dashboard</a>
+            <p id="exp-estado" class="info" role="status">Carregando explicação...</p>
+            <p id="exp-estado-acoes" hidden></p>
+            <div id="exp-corpo" hidden>
+                <p>Perfil calculado: <strong id="exp-perfil"></strong> · Carteira aplicada: <strong
+                        id="exp-aplicado"></strong>. Os percentuais são definidos pelas regras e não mudam com a
+                    explicação.</p>
+                <p id="exp-texto"></p>
+                <p id="exp-prazo" class="info" hidden></p>
+                <h2>Distribuição por classe</h2>
+                <ul id="exp-lista" class="lista-simples"></ul>
+                <div id="api-selic" class="info" role="status" aria-live="polite">
+                    <p id="api-selic-texto">Consultando a taxa Selic atual no Banco Central do Brasil...</p>
+                    <button id="btn-recarregar-api" class="btn sec" type="button" hidden>Tentar novamente</button>
+                </div>
+                <a class="btn" id="btn-voltar-dash" href="08-dashboard.html">Voltar ao dashboard</a>
+            </div>
         </section>
         <p class="aviso" role="note"><strong>Aviso:</strong> Conteúdo educacional; não é recomendação de investimento.
         </p>
     </main>
-    <footer>Sprint 2 · Equipe GuiaInvest · DSW — UFMA · Tela de prévia com dados de exemplo fixos.</footer>
+    <footer>v1.0 · Equipe GuiaInvest · DSW — UFMA · Os dados ficam guardados só neste navegador (localStorage).</footer>
     <script src="js/regras.js"></script>
     <script src="js/dados.js"></script>
     <script src="app.js"></script>
-    <script src="js/prototipo.js"></script>
+    <script src="js/explicacao.js"></script>
 </body>
 
 </html>

@@ -104,7 +104,15 @@
     if (Object.keys(erros).length) return { ok: false, erros: erros };
 
     var lista = lerUsuarios();
-    lista.push({ nome: nome, email: email, senhaHash: await resumoSenha(senha), perfil: null, objetivo: null });
+    lista.push({
+      nome: nome,
+      email: email,
+      senhaHash: await resumoSenha(senha),
+      perfil: null,
+      objetivo: null,
+      carteiras: [],
+      historicoPerfis: []
+    });
     gravarUsuarios(lista);
     localStorage.setItem(CHAVE_SESSAO, email);
     return { ok: true, erros: {} };
@@ -150,8 +158,88 @@
     return buscarUsuario(email);
   }
 
+  /** RF11: atualiza o perfil atual e registra no histórico de perfis. */
+  function atualizarPerfil(perfil, respostas) {
+    var u = usuarioAtual();
+    if (!u) return null;
+    var hist = Array.isArray(u.historicoPerfis) ? u.historicoPerfis.slice() : [];
+    hist.unshift({ pontos: perfil.pontos, classe: perfil.classe, data: perfil.data });
+    return atualizarUsuario({
+      perfil: perfil,
+      respostas: respostas,
+      historicoPerfis: hist.slice(0, 20)
+    });
+  }
+
+  /** RF08: salva uma carteira na lista do usuário (mais recente primeiro). */
+  function salvarCarteira(dados) {
+    var u = usuarioAtual();
+    if (!u) return null;
+    var lista = Array.isArray(u.carteiras) ? u.carteiras.slice() : [];
+    var item = {
+      id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      nome: String(dados.nome || 'Carteira').trim(),
+      data: new Date().toISOString(),
+      perfil: dados.perfil,
+      objetivo: dados.objetivo,
+      carteira: dados.carteira
+    };
+    lista.unshift(item);
+    atualizarUsuario({ carteiras: lista });
+    return item;
+  }
+
+  /** RF09: lista as carteiras salvas do usuário logado. */
+  function listarCarteiras() {
+    var u = usuarioAtual();
+    return u && Array.isArray(u.carteiras) ? u.carteiras : [];
+  }
+
+  function buscarCarteira(id) {
+    return listarCarteiras().filter(function (c) { return c.id === id; })[0] || null;
+  }
+
+  /** RF10: exclui uma carteira salva pelo id. */
+  function excluirCarteira(id) {
+    var u = usuarioAtual();
+    if (!u) return false;
+    var atual = Array.isArray(u.carteiras) ? u.carteiras : [];
+    var nova = atual.filter(function (c) { return c.id !== id; });
+    if (nova.length === atual.length) return false;
+    atualizarUsuario({ carteiras: nova });
+    return true;
+  }
+
+  /** RF12: atualiza nome e, opcionalmente, a senha da conta. */
+  async function atualizarConta(nome, novaSenha) {
+    var erros = {};
+    nome = String(nome || '').trim();
+    novaSenha = String(novaSenha || '');
+    if (!nome) erros.nome = 'Informe o seu nome.';
+    if (novaSenha && novaSenha.length < 8) erros.nova = 'A nova senha deve ter 8 ou mais caracteres.';
+    if (Object.keys(erros).length) return { ok: false, erros: erros };
+
+    var campos = { nome: nome };
+    if (novaSenha) campos.senhaHash = await resumoSenha(novaSenha);
+    var u = atualizarUsuario(campos);
+    return { ok: true, erros: {}, usuario: u };
+  }
+
+  /** RF12: apaga a conta do usuário logado e encerra a sessão. */
+  function excluirConta() {
+    var email = localStorage.getItem(CHAVE_SESSAO);
+    if (!email) return false;
+    var nova = lerUsuarios().filter(function (u) { return u.email !== email; });
+    gravarUsuarios(nova);
+    sair();
+    return true;
+  }
+
   window.Dados = {
     cadastrar: cadastrar, entrar: entrar, sair: sair,
-    usuarioAtual: usuarioAtual, exigirLogin: exigirLogin, atualizarUsuario: atualizarUsuario
+    usuarioAtual: usuarioAtual, exigirLogin: exigirLogin, atualizarUsuario: atualizarUsuario,
+    atualizarPerfil: atualizarPerfil, salvarCarteira: salvarCarteira,
+    listarCarteiras: listarCarteiras, buscarCarteira: buscarCarteira, excluirCarteira: excluirCarteira,
+    atualizarConta: atualizarConta, excluirConta: excluirConta
   };
 })();

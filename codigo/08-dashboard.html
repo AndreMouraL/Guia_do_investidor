@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Guia do Investidor — Sprint 2. Tela: Dashboard da carteira. RFs atendidos: RF05, RF06, RF13. Lógica em JavaScript puro, dados no localStorage. -->
+<!-- Guia do Investidor — v1.0. Tela: Dashboard da carteira. RFs atendidos: RF05, RF06, RF08, RF09, RF13. Lógica em JavaScript puro, dados no localStorage. -->
 <html lang="pt-BR">
 
 <head>
@@ -66,15 +66,21 @@
                     <summary>Como as regras chegaram a esta carteira</summary>
                     <p id="regra"></p>
                 </details>
-                <a class="btn sec" href="06-objetivo.html">Alterar objetivo</a><a class="btn sec"
-                    href="04-questionario.html">Refazer questionário</a>
-                <p class="info">Em breve: explicação da carteira por IA, salvar e exportar.</p>
+                <p id="aviso-acao" class="info" role="status" aria-live="polite" hidden></p>
+                <div class="acoes-dashboard">
+                    <button class="btn" type="button" id="btn-salvar">Salvar carteira</button>
+                    <a class="btn sec" id="btn-explicacao" href="09-explicacao.html">Ver explicação</a>
+                    <button class="btn sec" type="button" id="btn-csv">Exportar CSV</button>
+                    <button class="btn sec" type="button" id="btn-pdf">Imprimir / PDF</button>
+                    <a class="btn sec" href="06-objetivo.html">Alterar objetivo</a>
+                    <a class="btn sec" href="04-questionario.html">Refazer questionário</a>
+                </div>
             </div>
         </section>
         <p class="aviso" role="note"><strong>Aviso:</strong> Conteúdo educacional; não é recomendação de investimento.
         </p>
     </main>
-    <footer>Sprint 2 · Equipe GuiaInvest · DSW — UFMA · Os dados ficam guardados só neste navegador (localStorage).
+    <footer>v1.0 · Equipe GuiaInvest · DSW — UFMA · Os dados ficam guardados só neste navegador (localStorage).
     </footer>
     <script src="js/regras.js"></script>
     <script src="js/dados.js"></script>
@@ -83,5 +89,3 @@
 </body>
 
 </html>
-
-<!--Arquivo: 08-dashboard.html, nas partes da etiqueta .rf e do aviso "Em breve".-->

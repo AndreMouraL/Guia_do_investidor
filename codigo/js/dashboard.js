@@ -1,8 +1,10 @@
 /*
- * Guia do Investidor — Sprint 2
+ * Guia do Investidor — v1.0
  * dashboard.js: tela 08.
  *   RF05 — gera a carteira pelas regras (Regras.gerarCarteira)
  *   RF06 — mostra perfil, objetivo, aporte, prazo, gráfico de rosca e tabela com percentual e valor
+ *   RF08 — salvar carteira na lista do usuário
+ *   RF09 — exportar carteira em CSV ou imprimir/PDF
  */
 (function () {
   'use strict';
@@ -12,6 +14,7 @@
   var estado = document.getElementById('estado');
   var acoes = document.getElementById('estado-acoes');
   var corpo = document.getElementById('corpo');
+  var avisoAcao = document.getElementById('aviso-acao');
 
   // Estados de tela: carregando (texto inicial), vazio e erro.
   function mostrarEstado(texto, tipo, botoes) {
@@ -19,18 +22,37 @@
     estado.className = tipo;
     estado.setAttribute('role', tipo === 'alerta' ? 'alert' : 'status');
     estado.hidden = false;
-    acoes.innerHTML = botoes.map(function (b) {
-      return '<a class="btn" href="' + b[1] + '">' + b[0] + '</a>';
-    }).join('');
+    acoes.textContent = '';
+    botoes.forEach(function (b) {
+      var a = document.createElement('a');
+      a.className = 'btn';
+      a.href = b[1];
+      a.textContent = b[0];
+      acoes.appendChild(a);
+    });
     acoes.hidden = false;
   }
 
-  if (!u.perfil) {
+  // Permite abrir uma carteira salva específica (?carteira=<id>).
+  var params = new URLSearchParams(location.search);
+  var idSalva = params.get('carteira');
+  var salva = idSalva ? Dados.buscarCarteira(idSalva) : null;
+
+  if (idSalva && !salva) {
+    mostrarEstado('A carteira solicitada não foi encontrada ou já foi excluída.', 'alerta',
+      [['Ver minhas carteiras', '10-minhas-carteiras.html'], ['Ir para carteira atual', '08-dashboard.html']]);
+    return;
+  }
+
+  var perfilBase = salva ? salva.perfil : u.perfil;
+  var objetivoBase = salva ? salva.objetivo : u.objetivo;
+
+  if (!perfilBase) {
     mostrarEstado('Você ainda não tem uma carteira. Responda o questionário para descobrirmos o seu perfil.', 'info',
       [['Responder o questionário', '04-questionario.html']]);
     return;
   }
-  if (!u.objetivo) {
+  if (!objetivoBase) {
     mostrarEstado('Falta definir o seu objetivo para montarmos a carteira.', 'info',
       [['Definir objetivo', '06-objetivo.html']]);
     return;
@@ -39,14 +61,14 @@
   try {
     var CORES = ['#ff7a00', '#ffc27a', '#ffffff', '#8c8c8c', '#b34700'];
     var M = Regras.moeda;
-    var o = u.objetivo;
-    var cart = Regras.gerarCarteira(u.perfil.classe, o.aporte, o.prazo);
+    var o = objetivoBase;
+    var cart = (salva && salva.carteira) ? salva.carteira : Regras.gerarCarteira(perfilBase.classe, o.aporte, o.prazo);
 
     function el(id) { return document.getElementById(id); }
     function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
     // Indicadores
-    el('k-perfil').textContent = u.perfil.classe;
+    el('k-perfil').textContent = perfilBase.classe;
     el('k-objetivo').textContent = o.objetivo;
     el('k-aporte').textContent = M(o.aporte);
     el('k-prazo').textContent = o.prazo + (o.prazo === 1 ? ' mês' : ' meses');
@@ -79,7 +101,7 @@
 
     // Como as regras chegaram a esta carteira
     var prazoTxt = o.prazo + (o.prazo === 1 ? ' mês' : ' meses');
-    var regra = 'Pontuação ' + u.perfil.pontos + ' (' + u.perfil.classe + ') e prazo de ' + prazoTxt + ': ';
+    var regra = 'Pontuação ' + perfilBase.pontos + ' (' + perfilBase.classe + ') e prazo de ' + prazoTxt + ': ';
     if (!cart.ajustadoPeloPrazo) regra += 'vale a carteira do perfil calculado.';
     else regra += 'como o prazo é curto, usamos a carteira ' + FEM[cart.perfilUsado] +
       ' (menos de 24 meses: Conservadora; de 24 a 60 meses: no máximo Moderada).';
@@ -94,6 +116,71 @@
       e.addEventListener('mouseenter', function () { on(e.dataset.i); }); e.addEventListener('mouseleave', off);
       e.addEventListener('focus', function () { on(e.dataset.i); }); e.addEventListener('blur', off);
     });
+
+    // Link de explicação leva o id se for carteira salva
+    var btnExplicacao = el('btn-explicacao');
+    if (btnExplicacao && salva) btnExplicacao.href = '09-explicacao.html?carteira=' + encodeURIComponent(salva.id);
+
+    // RF08: salvar carteira
+    var btnSalvar = el('btn-salvar');
+    if (btnSalvar) {
+      if (salva) {
+        btnSalvar.textContent = 'Carteira salva';
+        btnSalvar.disabled = true;
+      } else {
+        btnSalvar.addEventListener('click', function () {
+          try {
+            var criada = Dados.salvarCarteira({
+              nome: o.objetivo,
+              perfil: perfilBase,
+              objetivo: o,
+              carteira: cart
+            });
+            avisoAcao.className = 'info';
+            avisoAcao.setAttribute('role', 'status');
+            avisoAcao.textContent = 'Carteira "' + criada.nome + '" salva em Minhas carteiras.';
+            avisoAcao.hidden = false;
+            btnSalvar.textContent = 'Salva';
+            btnSalvar.disabled = true;
+          } catch (err) {
+            avisoAcao.className = 'alerta';
+            avisoAcao.setAttribute('role', 'alert');
+            avisoAcao.textContent = 'Não foi possível salvar a carteira. Verifique o armazenamento do navegador.';
+            avisoAcao.hidden = false;
+          }
+        });
+      }
+    }
+
+    // RF09: exportar CSV
+    var btnCsv = el('btn-csv');
+    if (btnCsv) {
+      btnCsv.addEventListener('click', function () {
+        var csv = Regras.carteiraParaCSV({
+          objetivo: o.objetivo,
+          perfilCalculado: perfilBase.classe,
+          perfilUsado: cart.perfilUsado,
+          aporte: o.aporte,
+          prazo: o.prazo,
+          itens: cart.itens
+        });
+        var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'carteira-' + o.objetivo.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+    }
+
+    // RF09: imprimir / salvar em PDF
+    var btnPdf = el('btn-pdf');
+    if (btnPdf) {
+      btnPdf.addEventListener('click', function () { window.print(); });
+    }
 
     estado.hidden = true;
     corpo.hidden = false;

@@ -81,14 +81,14 @@
     (marcada || area.querySelector('input')).focus();
   }
 
-  // Última pergunta: calcula o perfil (RF03) e guarda no usuário.
+  // Última pergunta: calcula o perfil (RF03) e guarda no usuário (com histórico, RF11).
   function finalizar() {
     var perfil = Regras.calcularPerfil(estado.respostas);
     try {
-      Dados.atualizarUsuario({
-        perfil: { pontos: perfil.pontos, classe: perfil.classe, data: new Date().toISOString() },
-        respostas: estado.respostas.slice()
-      });
+      Dados.atualizarPerfil(
+        { pontos: perfil.pontos, classe: perfil.classe, data: new Date().toISOString() },
+        estado.respostas.slice()
+      );
     } catch (e) {
       // Estado de erro: o navegador não deixou gravar (armazenamento cheio ou bloqueado).
       falha.hidden = false;
