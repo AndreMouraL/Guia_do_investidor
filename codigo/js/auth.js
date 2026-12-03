@@ -34,6 +34,21 @@
       });
     }
 
+    /* v1.0: limpa erro individual ao digitar no cadastro, preservando a dica da senha */
+    ['nome', 'email', 'senha'].forEach(function (id) {
+      var campo = document.getElementById(id);
+      if (!campo) return;
+      campo.addEventListener('input', function () {
+        if (!campo.classList.contains('campo-erro')) return;
+        campo.classList.remove('campo-erro');
+        campo.removeAttribute('aria-invalid');
+        if (id === 'senha') campo.setAttribute('aria-describedby', 'dica-senha');
+        else campo.removeAttribute('aria-describedby');
+        var msg = document.getElementById(id + '-e');
+        if (msg) msg.remove();
+      });
+    });
+
     cadastro.addEventListener('submit', async function (ev) {
       ev.preventDefault();
       if (btnCadastrar) {
@@ -41,13 +56,25 @@
         btnCadastrar.textContent = 'Criando conta...';
       }
 
-      var r = await Dados.cadastrar(cadastro.nome.value, cadastro.email.value, cadastro.senha.value);
+      var r;
+      try {
+        r = await Dados.cadastrar(cadastro.nome.value, cadastro.email.value, cadastro.senha.value);
+      } catch (e) {
+        if (btnCadastrar) {
+          btnCadastrar.disabled = false;
+          btnCadastrar.textContent = 'Cadastrar';
+        }
+        UI.mostrarErros(cadastro, {}, 'Não foi possível criar a conta agora. Verifique se o navegador permite salvar dados deste site e tente de novo.');
+        return;
+      }
+
       if (!r.ok) {
         if (btnCadastrar) {
           btnCadastrar.disabled = false;
           btnCadastrar.textContent = 'Cadastrar';
         }
         UI.mostrarErros(cadastro, r.erros, 'Não foi possível criar a conta. Corrija os campos destacados.');
+        if (r.erros.senha && campoSenha) campoSenha.setAttribute('aria-describedby', 'senha-e dica-senha');
         return;
       }
 
