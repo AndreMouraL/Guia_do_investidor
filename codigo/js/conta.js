@@ -61,6 +61,7 @@
 
       UI.limparErros(formConta);
       campoNova.value = '';
+      if (r.usuario) campoNome.value = r.usuario.nome; // mostra o nome como foi salvo, sem espaços extras
       var ola = document.getElementById('ola');
       if (ola && r.usuario) ola.textContent = 'Olá, ' + r.usuario.nome.split(' ')[0];
       statusConta.className = 'info';
