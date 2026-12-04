@@ -950,3 +950,53 @@ input[readonly] {
     border-color: #ccc !important
   }
 }
+
+/* v1.0 - RF08 (dashboard): nome da carteira ao salvar e data da carteira */
+.salvar-carteira {
+  max-width: 420px;
+  margin: 18px 0 6px;
+}
+.salvar-carteira .dica {
+  margin-top: 4px;
+}
+.nome-exib {
+  font-weight: 700;
+  margin: 10px 0 0;
+}
+.so-impressao {
+  display: none;
+}
+.data-geracao {
+  color: var(--mut);
+  margin: 10px 0 0;
+}
+@media print {
+  .salvar-carteira {
+    display: none !important
+  }
+  .so-impressao {
+    display: block !important
+  }
+  .nome-exib,
+  .data-geracao {
+    color: #000 !important
+  }
+  /* quadros de Perfil, Objetivo, Aporte e Prazo legíveis no PDF (antes: texto preto em fundo preto) */
+  .kpi {
+    background: #fff !important;
+    border: 1px solid #ccc !important
+  }
+  .kpi small,
+  .kpi strong {
+    color: #000 !important
+  }
+  /* cores da legenda e do gráfico também no PDF (o navegador não imprime fundos por padrão) */
+  .sw,
+  .donut svg {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact
+  }
+  .sw {
+    outline: 1px solid #888
+  }
+}

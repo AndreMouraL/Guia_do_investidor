@@ -51,7 +51,7 @@ Todos os requisitos essenciais (100%) e complementares do PRD funcionam no códi
 - **RF05:** Geração determinística da carteira com ajuste por prazo (< 24 meses Conservadora; 24 a 60 meses até Moderada; > 60 meses perfil calculado) e arredondamento de centavos na maior classe (`js/regras.js`).
 - **RF06:** Dashboard com indicadores, gráfico de rosca SVG acessível e tabela interativa sincronizada por mouse e teclado (`08-dashboard.html`, `js/dashboard.js`).
 - **RF07:** Explicação educacional da carteira com consulta `fetch` à taxa Selic (BCB) e fallback em caso de falha de rede/API (`09-explicacao.html`, `js/explicacao.js`).
-- **RF08 / RF09 / RF10:** Salvar carteiras, listar da mais recente para a mais antiga, reabrir, exportar em CSV, imprimir/PDF e excluir com confirmação (`10-minhas-carteiras.html`, `12-excluir-carteira.html`, `js/carteiras.js`).
+- **RF08 / RF09 / RF10:** Salvar carteiras com o nome escolhido pelo usuário, listar da mais recente para a mais antiga, reabrir, exportar em CSV e imprimir/PDF (ambos com nome, data, perfil, classes, percentuais e aviso educacional) e excluir com confirmação (`10-minhas-carteiras.html`, `12-excluir-carteira.html`, `js/carteiras.js`).
 - **RF11:** Refazer questionário preservando o histórico de perfis (`js/questionario.js`, `10-minhas-carteiras.html`).
 - **RF12:** Gerenciar conta (alterar nome e senha opcional) e excluir conta com confirmação (`11-minha-conta.html`, `13-excluir-conta.html`, `js/conta.js`).
 - **RF13:** Aviso educacional visível em todas as telas.

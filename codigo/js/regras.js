@@ -126,7 +126,15 @@
     return 'R$ ' + Number(v).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
 
-  /** RF09: gera texto CSV (ponto e vírgula, padrão pt-BR) da carteira para exportação. */
+  /** RF08: data no formato dd/mm/aaaa (aceita Date ou texto ISO); '—' se for inválida. */
+  function formatarData(valor) {
+    var d = valor instanceof Date ? valor : new Date(valor);
+    if (isNaN(d.getTime())) return '—';
+    function dois(n) { return (n < 10 ? '0' : '') + n; }
+    return dois(d.getDate()) + '/' + dois(d.getMonth() + 1) + '/' + d.getFullYear();
+  }
+
+  /** RF08: gera texto CSV (ponto e vírgula, padrão pt-BR) da carteira para exportação. */
   function carteiraParaCSV(dados) {
     function cel(v) {
       var s = String(v == null ? '' : v).replace(/"/g, '""');
@@ -134,6 +142,8 @@
     }
     var linhas = [
       ['Campo', 'Valor'].map(cel).join(';'),
+      ['Nome da carteira', dados.nome || dados.objetivo].map(cel).join(';'),
+      ['Data', formatarData(dados.data || new Date())].map(cel).join(';'),
       ['Objetivo', dados.objetivo].map(cel).join(';'),
       ['Perfil calculado', dados.perfilCalculado].map(cel).join(';'),
       ['Carteira aplicada', dados.perfilUsado].map(cel).join(';'),
@@ -154,7 +164,7 @@
   }
 
   var Regras = {
-    PERGUNTAS: PERGUNTAS, FAIXAS: FAIXAS, CLASSES: CLASSES, ALOCACAO: ALOCACAO,
+    PERGUNTAS: PERGUNTAS, FAIXAS: FAIXAS, formatarData: formatarData, CLASSES: CLASSES, ALOCACAO: ALOCACAO,
     calcularPerfil: calcularPerfil, validarObjetivo: validarObjetivo,
     perfilParaCarteira: perfilParaCarteira, gerarCarteira: gerarCarteira, moeda: moeda,
     carteiraParaCSV: carteiraParaCSV

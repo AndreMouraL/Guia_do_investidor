@@ -3,8 +3,8 @@
  * dashboard.js: tela 08.
  *   RF05 — gera a carteira pelas regras (Regras.gerarCarteira)
  *   RF06 — mostra perfil, objetivo, aporte, prazo, gráfico de rosca e tabela com percentual e valor
- *   RF08 — salvar carteira na lista do usuário
- *   RF09 — exportar carteira em CSV ou imprimir/PDF
+ *   RF08 — salvar carteira com um nome na lista do usuário
+ *   RF08 — exportar carteira em CSV ou imprimir/PDF (com data, perfil, classes, percentuais e aviso)
  */
 (function () {
   'use strict';
@@ -121,17 +121,46 @@
     var btnExplicacao = el('btn-explicacao');
     if (btnExplicacao && salva) btnExplicacao.href = '09-explicacao.html?carteira=' + encodeURIComponent(salva.id);
 
-    // RF08: salvar carteira
+    // RF08: data da carteira (aparece na tela, no PDF impresso e no CSV)
+    var dataCarteira = salva ? salva.data : new Date().toISOString();
+    el('data-geracao').textContent = (salva ? 'Salva em ' : 'Gerada em ') + Regras.formatarData(dataCarteira);
+
+    // RF08: salvar carteira com o nome que a pessoa escolher (o objetivo vem como sugestão)
     var btnSalvar = el('btn-salvar');
+    var campoNome = el('nome-carteira');
+    var blocoSalvar = el('bloco-salvar');
+    // Nome da carteira: na tela só para carteira salva; no PDF sempre (com o nome digitado no campo)
+    var nomeExib = el('nome-exib');
+    function mostrarNome(nome) { nomeExib.textContent = 'Carteira: ' + nome; }
+    if (salva) {
+      blocoSalvar.hidden = true;
+      mostrarNome(salva.nome);
+      nomeExib.classList.remove('so-impressao');
+    } else {
+      campoNome.value = o.objetivo;
+      mostrarNome(o.objetivo);
+      campoNome.addEventListener('input', function () { mostrarNome(campoNome.value.trim() || o.objetivo); });
+    }
     if (btnSalvar) {
       if (salva) {
         btnSalvar.textContent = 'Carteira salva';
         btnSalvar.disabled = true;
       } else {
         btnSalvar.addEventListener('click', function () {
+          var nome = campoNome.value.trim();
+          if (!nome) {
+            avisoAcao.className = 'alerta';
+            avisoAcao.setAttribute('role', 'alert');
+            avisoAcao.textContent = 'Dê um nome à carteira para salvar.';
+            avisoAcao.hidden = false;
+            campoNome.setAttribute('aria-invalid', 'true');
+            campoNome.focus();
+            return;
+          }
+          campoNome.removeAttribute('aria-invalid');
           try {
             var criada = Dados.salvarCarteira({
-              nome: o.objetivo,
+              nome: nome,
               perfil: perfilBase,
               objetivo: o,
               carteira: cart
@@ -142,6 +171,7 @@
             avisoAcao.hidden = false;
             btnSalvar.textContent = 'Salva';
             btnSalvar.disabled = true;
+            campoNome.readOnly = true;
           } catch (err) {
             avisoAcao.className = 'alerta';
             avisoAcao.setAttribute('role', 'alert');
@@ -152,11 +182,14 @@
       }
     }
 
-    // RF09: exportar CSV
+    // RF08: exportar CSV
     var btnCsv = el('btn-csv');
     if (btnCsv) {
       btnCsv.addEventListener('click', function () {
+        var nomeCsv = salva ? salva.nome : (campoNome.value.trim() || o.objetivo);
         var csv = Regras.carteiraParaCSV({
+          nome: nomeCsv,
+          data: dataCarteira,
           objetivo: o.objetivo,
           perfilCalculado: perfilBase.classe,
           perfilUsado: cart.perfilUsado,
@@ -168,7 +201,7 @@
         var url = URL.createObjectURL(blob);
         var link = document.createElement('a');
         link.href = url;
-        link.download = 'carteira-' + o.objetivo.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.csv';
+        link.download = 'carteira-' + nomeCsv.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.csv';
         document.body.appendChild(link);
         link.click();
         link.remove();
@@ -176,7 +209,7 @@
       });
     }
 
-    // RF09: imprimir / salvar em PDF
+    // RF08: imprimir / salvar em PDF
     var btnPdf = el('btn-pdf');
     if (btnPdf) {
       btnPdf.addEventListener('click', function () { window.print(); });

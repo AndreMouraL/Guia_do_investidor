@@ -40,6 +40,8 @@
                     <div class="kpi"><small>Aporte mensal</small><strong id="k-aporte"></strong></div>
                     <div class="kpi"><small>Prazo</small><strong id="k-prazo"></strong></div>
                 </div>
+                <p class="nome-exib so-impressao" id="nome-exib"></p>
+                <p class="data-geracao" id="data-geracao"></p>
                 <div class="grid">
                     <div class="donut" id="donut" role="img" aria-label="Gráfico de rosca"><svg viewBox="0 0 42 42"
                             aria-hidden="true" id="d-svg"></svg><b><span>Carteira<strong
@@ -66,6 +68,12 @@
                     <summary>Como as regras chegaram a esta carteira</summary>
                     <p id="regra"></p>
                 </details>
+                <div class="salvar-carteira" id="bloco-salvar">
+                    <label for="nome-carteira">Nome da carteira</label>
+                    <input type="text" id="nome-carteira" name="nome-carteira" maxlength="60" autocomplete="off"
+                        aria-describedby="dica-nome-carteira">
+                    <p class="dica" id="dica-nome-carteira">É com esse nome que ela aparece em Minhas carteiras.</p>
+                </div>
                 <p id="aviso-acao" class="info" role="status" aria-live="polite" hidden></p>
                 <div class="acoes-dashboard">
                     <button class="btn" type="button" id="btn-salvar">Salvar carteira</button>

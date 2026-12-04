@@ -98,4 +98,25 @@ teste('RF09: exportação CSV contém cabeçalho, classes, total 100% e aviso ed
   assert.ok(csv.includes('"Total";"100%";"R$ 1.500,00"'));
   assert.ok(csv.includes('não é recomendação de investimento'));
 });
+teste('RF08: CSV traz nome da carteira e data (dd/mm/aaaa), como pede o PRD v2', () => {
+  const c = R.gerarCarteira('Moderado', 1500, 120);
+  const csv = R.carteiraParaCSV({
+    nome: 'Minha aposentadoria',
+    data: new Date(2026, 11, 4, 15, 30),
+    objetivo: 'Aposentadoria',
+    perfilCalculado: 'Moderado',
+    perfilUsado: c.perfilUsado,
+    aporte: 1500,
+    prazo: 120,
+    itens: c.itens
+  });
+  assert.ok(csv.includes('"Nome da carteira";"Minha aposentadoria"'));
+  assert.ok(csv.includes('"Data";"04/12/2026"'));
+  assert.ok(csv.includes('"Carteira aplicada";"Moderado"'));
+  assert.ok(csv.includes('"Ações brasileiras";"20%";"R$ 300,00"'));
+});
+teste('RF08: formatarData aceita texto ISO e recusa data inválida', () => {
+  assert.strictEqual(R.formatarData(new Date(2026, 0, 9)), '09/01/2026');
+  assert.strictEqual(R.formatarData('não é data'), '—');
+});
 console.log(`\n${ok} testes passaram.`);

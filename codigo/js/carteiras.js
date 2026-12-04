@@ -20,6 +20,8 @@
 
   function baixarCSV(c) {
     var csv = Regras.carteiraParaCSV({
+      nome: c.nome,
+      data: c.data,
       objetivo: c.objetivo ? c.objetivo.objetivo : c.nome,
       perfilCalculado: c.perfil ? c.perfil.classe : '—',
       perfilUsado: c.carteira ? c.carteira.perfilUsado : '—',
