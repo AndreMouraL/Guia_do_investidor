@@ -91,8 +91,18 @@
     });
   }
 
+  /* Tela pedida antes do login (só páginas internas do próprio site, como "08-dashboard.html?carteira=..."). */
+  function telaDeVolta() {
+    var volta = new URLSearchParams(location.search).get('volta') || '';
+    return /^[0-9a-z-]+\.html(\?[\w=&%.-]*)?$/i.test(volta) && volta.indexOf('01-login') !== 0 ? volta : '';
+  }
+
   var login = document.getElementById('form-login');
   if (login) {
+    /* Quem chegou aqui por tentar abrir uma tela interna sem estar logado vê o motivo. */
+    var avisoLogin = document.getElementById('login-aviso');
+    if (avisoLogin && new URLSearchParams(location.search).get('entrar') === '1') avisoLogin.hidden = false;
+
     var btnEntrar = document.getElementById('btn-entrar');
 
     function estadoEntrando(sim) {
@@ -151,7 +161,10 @@
         email.focus();
         return;
       }
-      location.href = proximaTela(r.usuario);
+      // Volta para a tela que a pessoa tentou abrir; sem ela, segue o fluxo normal.
+      // (Quem ainda não tem perfil vai sempre ao questionário.)
+      var volta = telaDeVolta();
+      location.href = (volta && r.usuario.perfil) ? volta : proximaTela(r.usuario);
     });
   }
 })();

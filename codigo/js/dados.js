@@ -145,7 +145,11 @@
   /** Páginas internas chamam isto: sem login, volta para a tela de entrar e devolve null. */
   function exigirLogin() {
     var u = usuarioAtual();
-    if (!u) location.replace('01-login.html');
+    if (!u) {
+      // Sem sessão: vai ao login avisando o motivo e lembrando a tela pedida, para voltar a ela depois de entrar.
+      var pagina = location.pathname.split('/').pop() + location.search;
+      location.replace('01-login.html?entrar=1&volta=' + encodeURIComponent(pagina));
+    }
     return u;
   }
 
