@@ -34,12 +34,16 @@ Não precisa instalar dependências nem configurar banco de dados.
 
 [![Testes](https://github.com/AndreMouraL/Guia_do_investidor/actions/workflows/testes.yml/badge.svg)](https://github.com/AndreMouraL/Guia_do_investidor/actions/workflows/testes.yml)
 
-Os testes rodam sozinhos no GitHub Actions a cada push e a cada pull request (`.github/workflows/testes.yml`). Para rodar na sua máquina:
-
-Requer apenas Node.js instalado (usa o módulo nativo `assert`):
+Os testes rodam sozinhos no GitHub Actions a cada push e a cada pull request (`.github/workflows/testes.yml`), que também mede a cobertura do módulo de regras (`codigo/js/regras.js`) e falha se ela ficar abaixo de 80%. Para rodar na sua máquina, só é preciso ter o Node.js instalado (usa o módulo nativo `assert`):
 
 ```bash
 node testes/regras.test.js
+```
+
+Para ver a cobertura (Node.js 22 ou mais recente):
+
+```bash
+node --test --experimental-test-coverage --test-coverage-include=codigo/js/regras.js testes/regras.test.js
 ```
 
 ## Arquitetura, dados e API externa
@@ -54,13 +58,13 @@ node testes/regras.test.js
 
 Todos os requisitos essenciais (100%) e complementares do PRD funcionam no código entregue:
 
-- **RF01:** Cadastro, login e encerramento de sessão (`01-login.html`, `02-cadastro.html`, `js/auth.js`, `js/dados.js`).
+- **RF01:** Cadastro, login e encerramento de sessão; quem abre uma tela interna sem estar logado vai ao login com o aviso "Entre na sua conta para continuar." e, depois de entrar, volta para a tela que tinha pedido (`01-login.html`, `02-cadastro.html`, `js/auth.js`, `js/dados.js`).
 - **RF02:** Questionário de perfil com 8 perguntas, navegação anterior/próxima e glossário (`04-questionario.html`, `js/questionario.js`).
 - **RF03:** Cálculo determinístico do perfil (Conservador, Moderado, Arrojado) e faixas de pontuação (`05-resultado-perfil.html`, `js/resultado.js`, `js/regras.js`).
 - **RF04:** Cadastro de objetivo, aporte mensal e prazo com validação e dica dinâmica de prazo (`06-objetivo.html`, `js/objetivo.js`).
 - **RF05:** Geração determinística da carteira com ajuste por prazo (< 24 meses Conservadora; 24 a 60 meses até Moderada; > 60 meses perfil calculado) e arredondamento de centavos na maior classe (`js/regras.js`).
 - **RF06:** Dashboard com indicadores, gráfico de rosca SVG acessível e tabela interativa sincronizada por mouse e teclado (`08-dashboard.html`, `js/dashboard.js`).
-- **RF07:** Explicação educacional da carteira com consulta `fetch` à taxa Selic (BCB) e fallback em caso de falha de rede/API (`09-explicacao.html`, `js/explicacao.js`).
+- **RF07:** Botão "Explicar minha carteira" no dashboard, com explicação educacional da carteira, consulta `fetch` à taxa Selic (BCB) e fallback em caso de falha de rede/API (`09-explicacao.html`, `js/explicacao.js`).
 - **RF08 / RF09 / RF10:** Salvar carteiras com o nome escolhido pelo usuário, listar da mais recente para a mais antiga, reabrir, exportar em CSV e imprimir/PDF (ambos com nome, data, perfil, classes, percentuais e aviso educacional) e excluir com confirmação (`10-minhas-carteiras.html`, `12-excluir-carteira.html`, `js/carteiras.js`).
 - **RF11:** Refazer questionário preservando o histórico de perfis (`js/questionario.js`, `10-minhas-carteiras.html`).
 - **RF12:** Gerenciar conta (alterar nome e senha opcional) e excluir conta com confirmação (`11-minha-conta.html`, `13-excluir-conta.html`, `js/conta.js`).
@@ -72,6 +76,7 @@ Todos os requisitos essenciais (100%) e complementares do PRD funcionam no códi
 - Todos os campos associados a `<label>`, imagens com `alt` adequado e mensagens de erro/status com `role="alert"` / `role="status"` e `aria-describedby`.
 - Navegação completa por teclado, foco visível (`#FFD166`), atalho **"Pular para o conteúdo"** com `<main id="conteudo" tabindex="-1">` em todas as telas.
 - Layout responsivo testado em desktop e celular (360 px), sem rolagem horizontal.
+- Termos técnicos com dica curta: cada classe de ativo do dashboard tem um botão "?" que mostra uma explicação ao passar o mouse, ao receber foco pelo teclado ou ao tocar, e fecha com Esc.
 
 ## Estrutura de pastas
 
