@@ -1059,4 +1059,11 @@ tr.linha-dica .dica-termo {
   .linha-dica {
     display: none !important
   }
+  /* "Fundos imobiliários" é branco na tela; no papel branco vira cinza-claro para não sumir */
+  .donut .seg[data-i="2"] {
+    stroke: #cfcfcf
+  }
+  tbody tr[data-i="2"] .sw {
+    background: #cfcfcf !important
+  }
 }
