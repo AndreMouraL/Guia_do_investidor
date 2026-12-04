@@ -1,0 +1,23 @@
+# Integração contínua (PRD v2, objetivo O3 e seção 11): roda os testes das regras
+# de negócio a cada push e a cada pull request. Se algum teste falhar, o check fica vermelho.
+name: Testes
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  regras:
+    name: Testes das regras (Node)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Rodar os testes
+        run: node testes/regras.test.js

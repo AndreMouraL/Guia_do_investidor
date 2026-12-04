@@ -26,6 +26,10 @@ Não precisa instalar dependências nem configurar banco de dados.
 
 ### Testes automatizados das regras de negócio
 
+[![Testes](https://github.com/AndreMouraL/Guia_do_investidor/actions/workflows/testes.yml/badge.svg)](https://github.com/AndreMouraL/Guia_do_investidor/actions/workflows/testes.yml)
+
+Os testes rodam sozinhos no GitHub Actions a cada push e a cada pull request (`.github/workflows/testes.yml`). Para rodar na sua máquina:
+
 Requer apenas Node.js instalado (usa o módulo nativo `assert`):
 
 ```bash
