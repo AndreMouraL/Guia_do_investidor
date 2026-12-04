@@ -84,14 +84,34 @@
 
     var lista = document.getElementById('exp-lista');
     lista.textContent = '';
-    cart.itens.forEach(function (it) {
+    cart.itens.forEach(function (it, i) {
       var li = document.createElement('li');
       var strong = document.createElement('strong');
       strong.textContent = it.classe + ': ';
       li.appendChild(strong);
       li.appendChild(document.createTextNode(it.percentual + '% (' + Regras.moeda(it.valor) + ')'));
+      // RNF01: botão "?" com a dica curta da classe (mesmo comportamento do dashboard)
+      var dica = Regras.DICAS && Regras.DICAS[it.classe];
+      if (dica) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'termo';
+        b.textContent = '?';
+        b.dataset.dica = i;
+        b.setAttribute('aria-label', 'O que é ' + it.classe + '?');
+        b.setAttribute('aria-describedby', 'dica-' + i);
+        b.setAttribute('aria-expanded', 'false');
+        var caixa = document.createElement('span');
+        caixa.className = 'dica-termo';
+        caixa.id = 'dica-' + i;
+        caixa.hidden = true;
+        caixa.textContent = dica;
+        li.appendChild(b);
+        li.appendChild(caixa);
+      }
       lista.appendChild(li);
     });
+    UI.ativarDicas(lista);
 
     var btnVoltar = document.getElementById('btn-voltar-dash');
     if (btnVoltar && salva) btnVoltar.href = '08-dashboard.html?carteira=' + encodeURIComponent(salva.id);

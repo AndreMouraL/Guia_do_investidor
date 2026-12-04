@@ -1025,10 +1025,6 @@ input[readonly] {
 }
 .dica-termo {
   display: block;
-  /* não alarga a coluna: ocupa a largura que a célula já tem */
-  box-sizing: border-box;
-  width: 0;
-  min-width: 100%;
   margin-top: .4rem;
   padding: .45rem .6rem;
   border-left: 3px solid var(--or);
@@ -1037,8 +1033,21 @@ input[readonly] {
   font-size: .85rem;
   line-height: 1.4
 }
-.dica-termo[hidden] {
+.dica-termo[hidden],
+.linha-dica[hidden] {
   display: none
+}
+/* no dashboard, a dica ocupa uma linha inteira da tabela (no celular fica larga e legível) */
+tr.linha-dica td {
+  padding-top: 0
+}
+tr.linha-dica .dica-termo {
+  margin-top: 0
+}
+@media screen {
+  tr:has(+ tr.linha-dica:not([hidden])) td {
+    border-bottom-color: transparent
+  }
 }
 /* a tabela fica presa no topo: quando uma dica abre, ela cresce para baixo e o botão "?" não sai de baixo do mouse */
 .grid .tabela {
@@ -1046,7 +1055,8 @@ input[readonly] {
 }
 @media print {
   .termo,
-  .dica-termo {
+  .dica-termo,
+  .linha-dica {
     display: none !important
   }
 }

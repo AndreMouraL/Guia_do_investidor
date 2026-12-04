@@ -6,6 +6,7 @@
  *  - link "Sair" encerra a sessão
  *  - nome do usuário logado no menu
  *  - funções para mostrar e limpar erros de formulário (usadas pelas telas)
+ *  - dicas curtas dos termos técnicos (botão "?", RNF01)
  */
 (function () {
   'use strict';
@@ -65,5 +66,32 @@
     if (primeiro) primeiro.focus();
   }
 
-  window.UI = { mostrarErros: mostrarErros, limparErros: limparErros };
+  /* RNF01: dicas curtas dos termos técnicos (botão "?" com data-dica="N" e o texto em #dica-N).
+     Abrem ao passar o mouse ou receber foco; um clique ou toque deixa aberta; Esc fecha todas. */
+  function caixaDaDica(b) { return document.getElementById('dica-' + b.dataset.dica); }
+  function mostrarDica(b, sim) {
+    var caixa = caixaDaDica(b);
+    if (caixa) caixa.hidden = !sim;
+    b.setAttribute('aria-expanded', sim ? 'true' : 'false');
+    if (!sim) b.dataset.fixa = '';
+  }
+  function ativarDicas(raiz) {
+    (raiz || document).querySelectorAll('.termo[data-dica]').forEach(function (b) {
+      b.addEventListener('mouseenter', function () { mostrarDica(b, true); });
+      b.addEventListener('mouseleave', function () { if (b.dataset.fixa !== '1') mostrarDica(b, false); });
+      b.addEventListener('focus', function () { mostrarDica(b, true); });
+      b.addEventListener('blur', function () { mostrarDica(b, false); });
+      b.addEventListener('click', function () {
+        var fixar = b.dataset.fixa !== '1';
+        mostrarDica(b, fixar);
+        b.dataset.fixa = fixar ? '1' : '';
+      });
+    });
+  }
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    document.querySelectorAll('.termo[data-dica]').forEach(function (b) { mostrarDica(b, false); });
+  });
+
+  window.UI = { mostrarErros: mostrarErros, limparErros: limparErros, ativarDicas: ativarDicas };
 })();
