@@ -1,5 +1,6 @@
-# Integração contínua (PRD v2, objetivo O3 e seção 11): roda os testes das regras
-# de negócio a cada push e a cada pull request. Se algum teste falhar, o check fica vermelho.
+# Integração contínua (PRD v2, objetivo O3, RNF05 e seção 11): roda os testes das regras
+# de negócio a cada push e a cada pull request e mede a cobertura do módulo de regras.
+# Se algum teste falhar ou a cobertura ficar abaixo de 80%, o check fica vermelho.
 name: Testes
 
 on:
@@ -17,7 +18,15 @@ jobs:
       - name: Instalar o Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Rodar os testes
         run: node testes/regras.test.js
+
+      - name: Medir a cobertura do regras.js (mínimo de 80%)
+        run: >
+          node --test --experimental-test-coverage
+          --test-coverage-include=codigo/js/regras.js
+          --test-coverage-lines=80
+          --test-coverage-functions=80
+          testes/regras.test.js
