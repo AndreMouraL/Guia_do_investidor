@@ -26,7 +26,9 @@
         if (!campo.classList.contains('campo-erro')) return;
         campo.classList.remove('campo-erro');
         campo.removeAttribute('aria-invalid');
-        campo.removeAttribute('aria-describedby');
+        // A nova senha continua ligada à dica de 8 caracteres depois que o erro some.
+        if (id === 'nova') campo.setAttribute('aria-describedby', 'dica-nova');
+        else campo.removeAttribute('aria-describedby');
         var msg = document.getElementById(id + '-e');
         if (msg) msg.remove();
       });
@@ -53,6 +55,7 @@
 
       if (!r.ok) {
         UI.mostrarErros(formConta, r.erros, 'Corrija os campos destacados antes de salvar.');
+        if (r.erros.nova) campoNova.setAttribute('aria-describedby', 'nova-e dica-nova');
         return;
       }
 
