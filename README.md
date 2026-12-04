@@ -13,12 +13,6 @@ Disciplina: Desenvolvimento de Sistemas Web (EECP0036) · UFMA · 2026.2 · Prof
 - Josean Silva Lima
 - Ítalo Matheus Rodrigues Sousa
 
-## Site publicado
-
-O site é publicado com HTTPS no GitHub Pages a cada push na `main`, depois que os testes passam (`.github/workflows/publicar.yml`):
-
-**https://andremoural.github.io/Guia_do_investidor/**
-
 ## Como rodar
 
 Não precisa instalar dependências nem configurar banco de dados.
