@@ -119,4 +119,10 @@ teste('RF08: formatarData aceita texto ISO e recusa data inválida', () => {
   assert.strictEqual(R.formatarData(new Date(2026, 0, 9)), '09/01/2026');
   assert.strictEqual(R.formatarData('não é data'), '—');
 });
+teste('RNF01: toda classe de ativo tem dica curta (até 160 caracteres)', () => {
+  R.CLASSES.forEach((c) => {
+    assert.ok(R.DICAS[c], 'sem dica: ' + c);
+    assert.ok(R.DICAS[c].length <= 160, 'dica longa: ' + c);
+  });
+});
 console.log(`\n${ok} testes passaram.`);

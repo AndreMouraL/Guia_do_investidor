@@ -91,13 +91,39 @@
 
     // Tabela
     var linhas = cart.itens.map(function (it, i) {
+      // RNF01: botão "?" com a dica curta da classe (mouse, teclado ou toque; Esc fecha)
+      var dica = Regras.DICAS[it.classe];
+      var botaoDica = dica ? ' <button type="button" class="termo" aria-label="O que é ' + esc(it.classe) + '?"' +
+        ' aria-describedby="dica-' + i + '" aria-expanded="false" data-dica="' + i + '">?</button>' +
+        '<span class="dica-termo" id="dica-' + i + '" hidden>' + esc(dica) + '</span>' : '';
       return '<tr data-i="' + i + '" tabindex="0"><td><span class="sw" style="background:' + CORES[i] + '"></span>' +
-        esc(it.classe) + '</td><td class="n">' + it.percentual + '%</td><td class="n">' + M(it.valor) + '</td></tr>';
+        esc(it.classe) + botaoDica + '</td><td class="n">' + it.percentual + '%</td><td class="n">' + M(it.valor) + '</td></tr>';
     }).join('');
     var totalPct = cart.itens.reduce(function (s, it) { return s + it.percentual; }, 0);
     var totalVal = cart.itens.reduce(function (s, it) { return s + Math.round(it.valor * 100); }, 0) / 100;
     linhas += '<tr><th>Total</th><th class="n">' + totalPct + '%</th><th class="n">' + M(totalVal) + '</th></tr>';
     el('t-corpo').innerHTML = linhas;
+
+    // RNF01: dicas dos termos. Abrem ao passar o mouse ou focar; um toque/clique fixa; Esc fecha todas.
+    document.querySelectorAll('.termo').forEach(function (b) {
+      var caixa = el('dica-' + b.dataset.dica);
+      var fixa = false;
+      function mostrar(sim) { caixa.hidden = !sim; b.setAttribute('aria-expanded', sim ? 'true' : 'false'); }
+      b.addEventListener('mouseenter', function () { mostrar(true); });
+      b.addEventListener('mouseleave', function () { if (!fixa) mostrar(false); });
+      b.addEventListener('focus', function () { mostrar(true); });
+      b.addEventListener('blur', function () { fixa = false; mostrar(false); });
+      b.addEventListener('click', function () { fixa = !fixa; mostrar(fixa); });
+      b.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') { fixa = false; mostrar(false); ev.stopPropagation(); }
+      });
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape') return;
+      document.querySelectorAll('.termo').forEach(function (b) {
+        el('dica-' + b.dataset.dica).hidden = true; b.setAttribute('aria-expanded', 'false');
+      });
+    });
 
     // Como as regras chegaram a esta carteira
     var prazoTxt = o.prazo + (o.prazo === 1 ? ' mês' : ' meses');

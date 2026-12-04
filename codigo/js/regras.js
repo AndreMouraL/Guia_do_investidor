@@ -49,6 +49,16 @@
     'Ações brasileiras',
     'Investimentos no exterior'
   ];
+  // RNF01 — dica curta de cada classe de ativo (aparece ao passar o mouse, focar ou tocar no "?").
+  // Sem citar produtos ou títulos pelo nome: a sugestão é só por classe (não-objetivo do PRD).
+  var DICAS = {
+    'Renda fixa pós-fixada (Selic/CDI)': 'Rende conforme a taxa básica de juros (Selic) ou o CDI, que andam juntos. Oscila pouco e serve de base de segurança.',
+    'Renda fixa atrelada à inflação': 'Rende a inflação (IPCA) mais uma taxa combinada, para proteger o poder de compra. O valor pode variar se for resgatado antes do vencimento.',
+    'Fundos imobiliários': 'Fundos que investem em imóveis ou em títulos do setor e repassam parte dos aluguéis. As cotas são negociadas na bolsa e o preço oscila.',
+    'Ações brasileiras': 'Pequenas partes de empresas negociadas na bolsa (B3). Podem render mais no longo prazo, mas o preço sobe e desce todos os dias.',
+    'Investimentos no exterior': 'Aplicações em outros países, que ajudam a diversificar. O valor também muda com o câmbio (o preço do dólar, por exemplo).'
+  };
+
   var ALOCACAO = {
     Conservador: [60, 25, 5, 5, 5],
     Moderado:    [35, 25, 10, 20, 10],
@@ -164,7 +174,7 @@
   }
 
   var Regras = {
-    PERGUNTAS: PERGUNTAS, FAIXAS: FAIXAS, formatarData: formatarData, CLASSES: CLASSES, ALOCACAO: ALOCACAO,
+    PERGUNTAS: PERGUNTAS, FAIXAS: FAIXAS, formatarData: formatarData, CLASSES: CLASSES, DICAS: DICAS, ALOCACAO: ALOCACAO,
     calcularPerfil: calcularPerfil, validarObjetivo: validarObjetivo,
     perfilParaCarteira: perfilParaCarteira, gerarCarteira: gerarCarteira, moeda: moeda,
     carteiraParaCSV: carteiraParaCSV

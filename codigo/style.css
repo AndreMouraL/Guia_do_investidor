@@ -1000,3 +1000,53 @@ input[readonly] {
     outline: 1px solid #888
   }
 }
+
+/* v1.0 - RNF01: dica curta dos termos técnicos (botão "?" ao lado da classe de ativo) */
+.termo {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-left: .35rem;
+  padding: 0;
+  border: 1px solid var(--or2);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--or2);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: help;
+  vertical-align: middle
+}
+.termo:hover,
+.termo[aria-expanded="true"] {
+  background: var(--or2);
+  color: #000
+}
+.dica-termo {
+  display: block;
+  /* não alarga a coluna: ocupa a largura que a célula já tem */
+  box-sizing: border-box;
+  width: 0;
+  min-width: 100%;
+  margin-top: .4rem;
+  padding: .45rem .6rem;
+  border-left: 3px solid var(--or);
+  background: #101010;
+  color: var(--tx);
+  font-size: .85rem;
+  line-height: 1.4
+}
+.dica-termo[hidden] {
+  display: none
+}
+/* a tabela fica presa no topo: quando uma dica abre, ela cresce para baixo e o botão "?" não sai de baixo do mouse */
+.grid .tabela {
+  align-self: flex-start
+}
+@media print {
+  .termo,
+  .dica-termo {
+    display: none !important
+  }
+}
