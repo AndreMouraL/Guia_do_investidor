@@ -34,6 +34,10 @@
     if (u) ola.textContent = 'Olá, ' + u.nome.split(' ')[0];
   }
 
+  /* RF12: confirma na página inicial que a conta foi excluída */
+  var avisoExcluida = document.getElementById('aviso-conta-excluida');
+  if (avisoExcluida && new URLSearchParams(location.search).get('conta') === 'excluida') avisoExcluida.hidden = false;
+
   /* Erros de formulário: borda vermelha + mensagem em texto ligada ao campo */
   function limparErros(form) {
     form.querySelectorAll('.erro[data-gerado], .alerta[data-gerado]').forEach(function (e) { e.remove(); });

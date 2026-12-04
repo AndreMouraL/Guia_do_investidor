@@ -78,7 +78,7 @@
     btnExcluirConta.addEventListener('click', function () {
       try {
         Dados.excluirConta();
-        location.href = 'index.html';
+        location.href = 'index.html?conta=excluida';
       } catch (e) {
         aviso.textContent = 'Não foi possível excluir sua conta agora. Verifique o armazenamento do navegador.';
       }
