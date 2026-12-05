@@ -1,1 +1,3 @@
-https://github.com/AndreMouraL/Guia_do_investidor.git
+Repositório: https://github.com/AndreMouraL/Guia_do_investidor
+Aplicação hospedada: https://guiadoinvestidor-codigo.vercel.app
+Tag da entrega: v1.0
